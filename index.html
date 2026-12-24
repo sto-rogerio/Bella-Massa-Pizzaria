@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bella Massa | Pizzaria</title>
+  <meta name="description" content="Bella Massa – pizzaria artesanal com massa fresca todos os dias.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#inicio" class="topbar__logo">Bella <span>Massa</span></a>
+      <nav class="topbar__nav" aria-label="Navegação principal">
+        <a href="#cardapio" class="topbar__link">Cardápio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container">
+        <span class="hero__tag">Pizzaria artesanal</span>
+        <h1 class="hero__title">Bella <span>Massa</span></h1>
+        <p class="hero__slogan">Massa fresca todos os dias</p>
+        <a href="#cardapio" class="btn btn--ghost">Ver cardápio</a>
+      </div>
+    </section>
+
+    <section id="cardapio" class="section">
+      <div class="container">
+        <h2 class="section__title">Nosso cardápio</h2>
+        <p class="section__subtitle">Pizzas grandes, 8 fatias, assadas em forno a lenha.</p>
+
+        <div class="menu">
+          <article class="pizza">
+            <div class="pizza__head">
+              <h3 class="pizza__name">Margherita</h3>
+              <span class="pizza__price">R$ 49,90</span>
+            </div>
+            <p class="pizza__desc">Molho de tomate italiano, muçarela de búfala, tomate fresco e manjericão.</p>
+          </article>
+
+          <article class="pizza">
+            <div class="pizza__head">
+              <h3 class="pizza__name">Calabresa</h3>
+              <span class="pizza__price">R$ 46,90</span>
+            </div>
+            <p class="pizza__desc">Molho de tomate, muçarela, calabresa fatiada, cebola roxa e azeitonas pretas.</p>
+          </article>
+
+          <article class="pizza">
+            <div class="pizza__head">
+              <h3 class="pizza__name">Quatro Queijos</h3>
+              <span class="pizza__price">R$ 54,90</span>
+            </div>
+            <p class="pizza__desc">Muçarela, provolone, gorgonzola e parmesão, finalizada com orégano.</p>
+          </article>
+
+          <article class="pizza">
+            <div class="pizza__head">
+              <h3 class="pizza__name">Portuguesa</h3>
+              <span class="pizza__price">R$ 52,90</span>
+            </div>
+            <p class="pizza__desc">Muçarela, presunto, ovos, cebola, ervilha, palmito e azeitonas.</p>
+          </article>
+
+          <article class="pizza">
+            <div class="pizza__head">
+              <h3 class="pizza__name">Frango com Catupiry</h3>
+              <span class="pizza__price">R$ 51,90</span>
+            </div>
+            <p class="pizza__desc">Frango desfiado temperado, Catupiry original, milho e muçarela.</p>
+          </article>
+
+          <article class="pizza pizza--featured">
+            <span class="pizza__badge">Da casa</span>
+            <div class="pizza__head">
+              <h3 class="pizza__name">Bella Massa</h3>
+              <span class="pizza__price">R$ 59,90</span>
+            </div>
+            <p class="pizza__desc">Muçarela de búfala, presunto de Parma, rúcula, tomate seco e lascas de parmesão.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horario" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Horário de funcionamento</h2>
+        <ul class="hours">
+          <li><span>Segunda-feira</span><strong>Fechado</strong></li>
+          <li><span>Terça a quinta</span><strong>18h às 23h</strong></li>
+          <li><span>Sexta e sábado</span><strong>18h à 0h</strong></li>
+          <li><span>Domingo</span><strong>18h às 23h</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="reserva" class="section">
+      <div class="container">
+        <h2 class="section__title">Reserve sua mesa</h2>
+        <p class="section__subtitle">Preencha os dados e confirme a reserva pelo WhatsApp.</p>
+
+        <form id="form-reserva" class="form">
+          <div class="form__field">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name" required>
+          </div>
+
+          <div class="form__field">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(11) 90000-0000" autocomplete="tel" required>
+          </div>
+
+          <div class="form__row">
+            <div class="form__field">
+              <label for="pessoas">Número de pessoas</label>
+              <input type="number" id="pessoas" name="pessoas" min="1" max="30" value="2" required>
+            </div>
+
+            <div class="form__field">
+              <label for="data">Data</label>
+              <input type="date" id="data" name="data" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--submit">Reservar pelo WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="pedido" class="section cta">
+      <div class="container">
+        <h2 class="section__title">Bateu a fome?</h2>
+        <p class="section__subtitle">Faça seu pedido agora mesmo pelo WhatsApp.</p>
+        <a class="btn btn--whatsapp"
+           href="https://wa.me/5511999990000?text=Ol%C3%A1%2C%20Bella%20Massa!%20Gostaria%20de%20fazer%20um%20pedido."
+           target="_blank" rel="noopener">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.23 9.42-9.44 9.42M20.08 3.9A11.3 11.3 0 0 0 12.05.58C5.79.58.7 5.67.7 11.92c0 2 .52 3.95 1.52 5.67L.6 23.42l5.97-1.57a11.3 11.3 0 0 0 5.42 1.38h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02"/>
+          </svg>
+          Pedir no WhatsApp
+        </a>
+        <p class="cta__phone">(11) 99999-0000</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Bella Massa Pizzaria. Feito com farinha, amor e forno a lenha.</p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("form-reserva");
+    const campoData = document.getElementById("data");
+
+    // Não deixa escolher uma data que já passou
+    const hoje = new Date();
+    hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+    campoData.min = hoje.toISOString().slice(0, 10);
+
+    form.addEventListener("submit", function (evento) {
+      evento.preventDefault();
+
+      const nome = form.nome.value.trim();
+      const telefone = form.telefone.value.trim();
+      const pessoas = form.pessoas.value;
+      const [ano, mes, dia] = form.data.value.split("-");
+
+      const mensagem =
+        "Olá, Bella Massa! Gostaria de reservar uma mesa.\n\n" +
+        "Nome: " + nome + "\n" +
+        "Telefone: " + telefone + "\n" +
+        "Número de pessoas: " + pessoas + "\n" +
+        "Data: " + dia + "/" + mes + "/" + ano;
+
+      const link = "https://wa.me/5511999990000?text=" + encodeURIComponent(mensagem);
+      window.open(link, "_blank", "noopener");
+    });
+  </script>
+
+</body>
+</html>

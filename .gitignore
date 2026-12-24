@@ -1,0 +1,24 @@
+# Sistema operacional
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Arquivos temporários e logs
+*.tmp
+*.log
+*.bak
+
+# Dependências (caso algum dia use Node)
+node_modules/
+
+# Variáveis de ambiente / segredos
+.env
+.env.*

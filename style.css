@@ -1,0 +1,471 @@
+/* ========== Variáveis ========== */
+:root {
+  --bg: #121212;
+  --bg-alt: #1a1a1a;
+  --card: #1f1f1f;
+  --border: #2c2c2c;
+  --text: #f2f2f2;
+  --muted: #a8a8a8;
+  --accent: #ff7a1a;
+  --accent-dark: #e5600a;
+  --whatsapp: #25d366;
+  --radius: 16px;
+  --topbar-h: 64px;
+}
+
+/* ========== Base ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========== Cabeçalho fixo ========== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(18, 18, 18, 0.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--topbar-h);
+}
+
+.topbar__logo,
+.topbar__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.topbar__logo {
+  gap: 0.25em; /* o flex remove o espaço entre "Bella" e "Massa" */
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.topbar__logo span {
+  color: var(--accent);
+}
+
+.topbar__link {
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #121212;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.topbar__link:hover {
+  background: var(--accent-dark);
+}
+
+.topbar__link:focus-visible,
+.topbar__logo:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Ao pular para uma seção, compensa a altura do cabeçalho fixo (+1px da borda) */
+section[id] {
+  scroll-margin-top: calc(var(--topbar-h) + 1px);
+}
+
+/* ========== Destaque inicial ========== */
+.hero {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding: 80px 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 122, 26, 0.28), transparent 60%),
+    radial-gradient(circle at 85% 90%, rgba(255, 122, 26, 0.12), transparent 45%),
+    var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero__tag {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(3rem, 12vw, 6.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin: 20px 0 12px;
+}
+
+.hero__title span {
+  color: var(--accent);
+}
+
+.hero__slogan {
+  font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+  color: var(--muted);
+  margin-bottom: 36px;
+}
+
+/* ========== Botões ========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.btn--ghost {
+  padding: 14px 32px;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+.btn--ghost:hover {
+  background: var(--accent);
+  color: #121212;
+}
+
+.btn--whatsapp {
+  padding: 22px 48px;
+  font-size: 1.35rem;
+  background: var(--accent);
+  color: #121212;
+  box-shadow: 0 10px 30px rgba(255, 122, 26, 0.35);
+}
+
+.btn--whatsapp:hover {
+  background: var(--accent-dark);
+  box-shadow: 0 14px 36px rgba(255, 122, 26, 0.5);
+}
+
+.btn__icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+/* ========== Seções ========== */
+.section {
+  padding: 80px 0;
+}
+
+.section--alt {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section__title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.section__title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.section__subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin: 16px 0 44px;
+}
+
+/* ========== Cardápio ========== */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.pizza {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pizza:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.pizza--featured {
+  border-color: var(--accent);
+  background: linear-gradient(160deg, rgba(255, 122, 26, 0.14), var(--card) 60%);
+}
+
+.pizza__badge {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #121212;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pizza__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.pizza__name {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.pizza__price {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.pizza__desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ========== Horário ========== */
+.hours {
+  list-style: none;
+  max-width: 520px;
+  margin: 44px auto 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.hours li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hours li:last-child {
+  border-bottom: none;
+}
+
+.hours span {
+  color: var(--muted);
+}
+
+.hours strong {
+  font-weight: 600;
+}
+
+/* ========== Reserva ========== */
+.form {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form__field label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.form__field input {
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color-scheme: dark;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form__field input::placeholder {
+  color: #666;
+}
+
+.form__field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.25);
+}
+
+.btn--submit {
+  margin-top: 6px;
+  padding: 16px 24px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: #121212;
+}
+
+.btn--submit:hover {
+  background: var(--accent-dark);
+}
+
+/* ========== Chamada WhatsApp ========== */
+.cta {
+  text-align: center;
+}
+
+.cta__phone {
+  margin-top: 20px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* ========== Rodapé ========== */
+.footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* ========== Celular ========== */
+@media (max-width: 600px) {
+  :root {
+    --topbar-h: 56px;
+  }
+
+  .topbar__logo {
+    font-size: 1.25rem;
+  }
+
+  .topbar__link {
+    padding: 7px 16px;
+    font-size: 0.95rem;
+  }
+
+  .hero {
+    min-height: 70vh;
+    padding: 64px 0;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .menu {
+    grid-template-columns: 1fr;
+  }
+
+  .pizza {
+    padding: 22px 20px;
+  }
+
+  .hours li {
+    padding: 16px 18px;
+  }
+
+  .form {
+    padding: 24px 18px;
+  }
+
+  .form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .btn--whatsapp {
+    width: 100%;
+    padding: 20px 24px;
+    font-size: 1.2rem;
+  }
+}
